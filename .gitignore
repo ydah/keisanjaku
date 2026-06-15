@@ -1,0 +1,4 @@
+.serena/
+/.bundle/
+/pkg/
+*.gem
