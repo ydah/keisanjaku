@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | keisanjaku</title>
+  <meta name="description" content="A terminal slide rule simulator for Ruby, with interactive sandbox, demo, and drill modes.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">keisanjaku</a>
+    <a href="https://github.com/ydah/keisanjaku">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#requirements">Requirements</a>
+<a href="#usage">Usage</a>
+<a href="#example-output">Example Output</a>
+<a href="#controls">Controls</a>
+<a href="#principle">Principle</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/keisanjaku#readme">keisanjaku README on main</a>. Check the <a href="https://rubygems.org/gems/keisanjaku">published version</a> for release availability.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>Ruby 3.x or later</li>
+<li>A terminal with at least 100 columns is recommended</li>
+<li>No external gems are required</li>
+</ul>
+<h2 id="usage">Usage</h2>
+<pre><code class="language-sh">exe/keisanjaku --version
+exe/keisanjaku --render-only --slide=0.3 --cursor=0.477 --width=100
+exe/keisanjaku --no-anim --demo='2*3'
+exe/keisanjaku --sandbox
+exe/keisanjaku --drill --tolerance=1.0
+</code></pre>
+<h2 id="example-output">Example Output</h2>
+<pre><code class="language-text">      +--------------------------------------------------------------------------------------------+
+     K||      |   |  |   || || | |      |   |   |  | | | | ||      |    |  |  | | || || | | ||
+      |1      2   3  4   56 78 9 1      2   3   4  5 6 7 891      2    3  4  5 6 78 9 1 |
+     A||          |     |    |   |   | |  | | | |          |     |    |   |  |  | | | | ||
+      |1          2     3    4   5   6 7  8 9 1          2     3    4   5  6  7 8 9 1 |
+      +--------------------------------------------------------------------------------------------+
+     B|........................|.............|........|.....|....|...|..|..|.|.....................|
+      |........................1.............2........3.....4....5...6..7..8.9.....................|
+    CI|........................|...|..:..|.:.|..:..|...|....:....|.....:......|...........:........|
+      |........................1...9.....8...7.....6...5.........4............3....................|
+     C|........................|....................|............:........|.......:.....|....:...|.|
+      |........................1....................2....................3.............4............|
+      +--------------------------------------------------------------------------------------------+
+     D||            :       |         :       |      :    |   :    |  :  |  : |  : | :  | : | : ||
+      |1                    2                 3           4        5     6     7    8    9      1|
+     L||        |        |        |        |        |        |        |        |        |        ||
+      |0       .1       .2       .3       .4       .5       .6       .7       .8       .9        1|
+      +--------------------------------------------------------------------------------------------+
+cursor=0.4770 slide=+0.3000 face=front K=26.977 A=8.995 B=2.2594 CI=6.6527 C=1.5 D=2.9997 L=0.477
+</code></pre>
+<h2 id="controls">Controls</h2>
+<p>Sandbox:</p>
+<ul>
+<li><code>h</code> / <code>l</code>: move the slide left or right in coarse steps</li>
+<li><code>H</code> / <code>L</code>, or <code>,</code> / <code>.</code>: move the slide in fine steps</li>
+<li><code>c</code> / <code>j</code> / <code>k</code>: switch arrow-key control between the cursor and slide</li>
+<li><code>Left</code> / <code>Right</code>: move the selected target</li>
+<li><code>Tab</code>: flip between the front and back slide faces</li>
+<li><code>?</code>: toggle the value readout</li>
+<li><code>r</code>: reset</li>
+<li><code>q</code>: quit</li>
+</ul>
+<p>Drill:</p>
+<ul>
+<li>Choose the problem range at startup, for example <code>multiply,sin</code></li>
+<li>Press <code>Enter</code> or <code>o</code> for the slide-rule workspace and answer entry</li>
+<li>Type a numeric answer in the workspace and press <code>Enter</code> to submit it</li>
+<li><code>g</code>: show the worked demo</li>
+<li><code>s</code>: skip the workspace and answer as plain text</li>
+<li>Correct answers report whether the exact operation sequence matched the model
+steps, including scale, value, and side information such as <code>MOVE_CURSOR(D, 2)</code></li>
+</ul>
+<p>Demo:</p>
+<ul>
+<li><code>Enter</code> / <code>Space</code>: advance one step</li>
+<li><code>b</code>: go back one step</li>
+<li><code>a</code>: toggle autoplay</li>
+<li><code>1</code> / <code>2</code> / <code>3</code>: change autoplay speed</li>
+<li><code>q</code>: quit</li>
+</ul>
+<h2 id="principle">Principle</h2>
+<p>The C and D scales are modeled with positions based on <code>log10(x)</code>.
+Multiplication is addition of distances: align the C scale index with a value on
+the D scale, move the cursor to the other factor on the C scale, and read the
+mantissa of the product on the D scale.</p>
+<p>When the result would fall outside the frame, use the opposite slide index to
+wrap the operation. A slide rule reads mantissas, so the final power-of-ten place
+must be determined separately. Demo mode prints that place-value explanation at
+the end.</p>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/keisanjaku">RubyGems</a>
+  <a href="https://github.com/ydah/keisanjaku#readme">README</a>
+  <a href="https://github.com/ydah/keisanjaku/issues">Issues</a>
+</footer>
+</body>
+</html>
