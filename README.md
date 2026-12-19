@@ -1,4 +1,26 @@
+<div align="center">
+
 # keisanjaku
+
+<p align="center">
+  <a href="https://rubygems.org/gems/keisanjaku"><img src="https://img.shields.io/gem/v/keisanjaku?style=flat-square&amp;label=gem&amp;color=319e8c&amp;logo=rubygems&amp;logoColor=white" alt="RubyGems version"></a>
+  <a href="https://rubygems.org/gems/keisanjaku"><img src="https://img.shields.io/gem/dt/keisanjaku?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
+  <a href="keisanjaku.gemspec"><img src="https://img.shields.io/badge/Ruby-3.0%2B-cc342d?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby &gt;= 3.0"></a>
+  <a href="https://github.com/ydah/keisanjaku/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/keisanjaku/ci.yml?style=flat-square&amp;branch=main&amp;label=CI" alt="CI status"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-356aa0?style=flat-square" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ydah/keisanjaku/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/keisanjaku/codeql.yml?style=flat-square&amp;branch=main&amp;label=CodeQL" alt="CodeQL status"></a>
+  <a href="https://github.com/ydah/keisanjaku/actions/workflows/zizmor.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/keisanjaku/zizmor.yml?style=flat-square&amp;branch=main&amp;label=zizmor" alt="zizmor status"></a>
+  <a href="https://github.com/ydah/keisanjaku/issues"><img src="https://img.shields.io/github/issues/ydah/keisanjaku?style=flat-square&amp;label=issues" alt="Open issues"></a>
+</p>
+
+<p align="center">
+  <a href="#requirements">Requirements</a> · <a href="#usage">Usage</a> · <a href="#installation">Installation</a> · <a href="#license">License</a>
+</p>
+
+</div>
 
 `keisanjaku` is a terminal slide rule simulator. It runs on Ruby's standard
 library only and provides ANSI text rendering, an interactive sandbox, expression
